@@ -38,7 +38,7 @@
 
 &mt {
     flavor = "tap-preferred";
-    tapping_term_ms = <200>;
+    tapping-term-ms = <200>;
 };
 
 / {
@@ -73,28 +73,17 @@
     rhm: right_homerow_mods HM(LEFT_HAND);
     td: tapdance {
       compatible = "zmk,behavior-hold-tap";
-      label = "TAPDANCE";
       #binding-cells = <2>;
       tapping-term-ms = <150>;
-      quick_tap_ms = <0>;
+      quick-tap-ms = <0>;
       flavor = "tap-preferred";
       bindings = <&kp>, <&kp>;
     };
-    los: layer_one_shot {
-      compatible = "zmk,behavior-hold-tap";
-      label = "LAYER_ONE_SHOT";
-      #binding-cells = <2>;
-      tapping-term-ms = <200>;
-      quick_tap_ms = <0>;
-      flavor = "tap-preferred";
-      bindings = <&mo>, <&sl>;
-    };
     lt: layer_tap {
       compatible = "zmk,behavior-hold-tap";
-      label = "LAYER_TAP";
       #binding-cells = <2>;
       tapping-term-ms = <200>;
-      quick_tap_ms = <0>;
+      quick-tap-ms = <0>;
       flavor = "tap-preferred";
       bindings = <&mo>, <&kp>;
     };
@@ -116,7 +105,7 @@
       >;
     };
 
-    lower_layer {
+    navi_layer {
       bindings = <
 // ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
          ___      &kp N7         &kp N8         &kp N9         ___                ___     &kp LG(LA(LEFT)) &kp LG(LA(RIGHT))  ___          ___
@@ -130,7 +119,7 @@
       >;
     };
 
-    raise_layer {
+    symb_layer {
       bindings = <
 // ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
     &kp SE_AT   &kp SE_ASTR  &td LC(LG(LS(N4))) SE_PIPE &kp SE_AMPR &kp SE_BSLS &kp SE_ACUT   &kp SE_DLR    &kp SE_EXLM  &kp SE_QUES   &kp SE_SECT
