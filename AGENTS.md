@@ -25,7 +25,7 @@ A keymap change can only be validated by pushing and checking the CI result (`gh
 ## Keymap conventions
 
 - Key positions are 0–35: rows of 10 (positions 0–29), thumbs 30–35. `LEFT_HAND`, `RIGHT_HAND`, `THUMBS` macros list these and are used by combos and hold-tap trigger positions.
-- Layers (by index define): `COLEMAK` (Colemak-DH base), `NAVI` (numbers + arrows), `SYMB` (symbols), `MEDIA` (BT/media, via combo on thumbs 31+34), `ONE_SHOT` (F-keys and å/ä/ö). Layer node order must match the `#define` indices.
+- Layers (by index define): `COLEMAK` (Colemak-DH base), `NAVI` (numbers + arrows), `SYMB` (symbols), `MEDIA` (BT/media, tri-layer: active while both `NAVI` and `SYMB` are held), `ONE_SHOT` (F-keys and å/ä/ö). Layer node order must match the `#define` indices.
 - Homerow mods use urob's "timeless" hold-tap via the `HM(OTHER_HAND)` macro: `&lhm` for left-hand keys, `&rhm` for right-hand keys (each triggers hold only on opposite-hand/thumb keys). `HM`'s first argument is the hold behavior: `&rnm` on the right bottom row uses the `mod_navi` macro so holding it gives the modifier plus the `NAVI` layer (for mod + number with the left hand).
 - `___` is an alias for `&trans`. The ASCII-box comment rows are column guides; keep bindings aligned under them.
 - Å/Ä/Ö are combos on adjacent right top-row keys (5+6, 6+7, 7+8) on the base layer.

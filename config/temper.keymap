@@ -42,13 +42,16 @@
 };
 
 / {
+  // Holding both NAVI and SYMB activates MEDIA
+  conditional_layers {
+    compatible = "zmk,conditional-layers";
+    tri_layer {
+      if-layers = <NAVI SYMB>;
+      then-layer = <MEDIA>;
+    };
+  };
   combos {
     compatible = "zmk,combos";
-    combo_layer_three {
-      timeout-ms = <50>;
-      key-positions = <31 34>;
-      bindings = <&mo MEDIA>;
-    };
     combo_arng {
       timeout-ms = <50>;
       key-positions = <5 6>;
@@ -85,13 +88,23 @@
         , <&macro_release &mo NAVI>
         ;
     };
+    // Tap a dead key followed by space to get the literal character (` ^ ~)
+    dk: dead_key {
+      compatible = "zmk,behavior-macro-one-param";
+      #binding-cells = <1>;
+      bindings
+        = <&macro_param_1to1>
+        , <&kp MACRO_PLACEHOLDER &kp SPACE>
+        ;
+    };
   };
   behaviors {
     lhm: left_homerow_mods HM(&kp, RIGHT_HAND);
     rhm: right_homerow_mods HM(&kp, LEFT_HAND);
     // Right bottom row: tap = key, hold = modifier + NAVI layer
     rnm: right_navi_mods HM(&mod_navi, LEFT_HAND);
-    td: tapdance {
+    // Generic hold-tap: tap = second param, hold (150 ms) = first param
+    ht: hold_tap {
       compatible = "zmk,behavior-hold-tap";
       #binding-cells = <2>;
       tapping-term-ms = <150>;
@@ -103,9 +116,16 @@
       compatible = "zmk,behavior-hold-tap";
       #binding-cells = <2>;
       tapping-term-ms = <200>;
-      quick-tap-ms = <0>;
-      flavor = "tap-preferred";
+      quick-tap-ms = <175>;
+      flavor = "balanced";
       bindings = <&mo>, <&kp>;
+    };
+    // Backspace, Shift + Backspace = Delete
+    bspc_del: backspace_delete {
+      compatible = "zmk,behavior-mod-morph";
+      #binding-cells = <0>;
+      bindings = <&kp BSPC>, <&kp DEL>;
+      mods = <(MOD_LSFT|MOD_RSFT)>;
     };
   };
   keymap {
@@ -114,13 +134,13 @@
     colemak_dh_layer {
       bindings = <
 // ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
-      &kp SE_Q      &kp SE_W      &kp SE_F      &kp SE_P      &kp SE_B          &kp SE_J      &kp SE_L      &kp SE_U      &kp SE_Y     &kp SE_BSLS
+      &kp SE_Q      &kp SE_W      &kp SE_F      &kp SE_P      &kp SE_B          &kp SE_J      &kp SE_L      &kp SE_U      &kp SE_Y     &kp SE_QUOT
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
     &lhm LSHFT SE_A &lhm LCTRL SE_R &lhm LALT SE_S &lhm LGUI SE_T &kp SE_G         &kp SE_M  &rhm RGUI SE_N &rhm RALT SE_E &rhm RCTRL SE_I &rhm RSHFT SE_O
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
       &kp SE_Z      &kp SE_X      &kp SE_C      &kp SE_D      &kp SE_V          &kp SE_K  &rnm RGUI SE_H &rnm RALT SE_COMM &rnm RCTRL SE_DOT &rnm RSHFT SE_MINS
 // ╰─────────────┴─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┴─────────────╯
-                                &sl ONE_SHOT   &lt SYMB TAB &mt LC(LS(LALT)) SPACE &kp BSPC  &lt NAVI ESC    &kp RET
+                                &sl ONE_SHOT   &lt SYMB TAB &mt LC(LS(LALT)) SPACE &bspc_del  &lt NAVI ESC    &kp RET
 //                             ╰─────────────┴─────────────┴─────────────╯   ╰─────────────┴─────────────┴─────────────╯
       >;
     };
@@ -128,11 +148,11 @@
     navi_layer {
       bindings = <
 // ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
-         ___      &kp N7         &kp N8         &kp N9         ___                ___     &kp LG(LA(LEFT)) &kp LG(LA(RIGHT))  ___          ___
+        &none     &kp N7         &kp N8         &kp N9        &none              &none    &kp LG(LA(LEFT)) &kp LG(LA(RIGHT)) &none         &none
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-         ___      &lhm LCTRL N4  &lhm LALT N5   &lhm LGUI N6   ___              &kp LEFT      &kp DOWN       &kp UP       &kp RIGHT     &caps_word
+     &kp LSHFT    &lhm LCTRL N4  &lhm LALT N5   &lhm LGUI N6  &none             &kp LEFT      &kp DOWN       &kp UP       &kp RIGHT     &caps_word
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-         ___       &kp N1        &kp N2         &kp N3         ___                ___     &kp LA(LS(LEFT)) &kp LA(LS(RIGHT))  ___          ___
+        &none      &kp N1        &kp N2         &kp N3        &none              &none    &kp LA(LS(LEFT)) &kp LA(LS(RIGHT)) &kp RCTRL     &kp RSHFT
 // ╰─────────────┴─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┴─────────────╯
                                     ___         &kp N0         ___                ___           ___           ___
 //                             ╰─────────────┴─────────────┴─────────────╯   ╰─────────────┴─────────────┴─────────────╯
@@ -142,11 +162,11 @@
     symb_layer {
       bindings = <
 // ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
-    &kp SE_AT   &kp SE_ASTR  &td LC(LG(LS(N4))) SE_PIPE &kp SE_AMPR &kp SE_BSLS &kp SE_ACUT   &kp SE_DLR    &kp SE_EXLM  &kp SE_QUES   &kp SE_SECT
+    &dk SE_GRV  &kp SE_ASTR  &ht LC(LG(LS(N4))) SE_PIPE &kp SE_AMPR &kp SE_BSLS &kp SE_ACUT   &kp SE_DLR    &kp SE_EXLM  &kp SE_QUES   &kp SE_SECT
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
     &lhm LSHFT SE_MINS &lhm LCTRL SE_PLUS &lhm LALT SE_LABK &lhm LGUI SE_EQL &kp SE_SLSH &kp SE_QUOT &rhm RGUI SE_LPRN &rhm RALT SE_LCBR &rhm RCTRL SE_LBRC &rhm RSHFT SE_AT
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-     &kp SE_CIRC   &kp SE_TILD   &kp SE_RABK   &kp SE_HASH   &kp SE_PERC       &kp SE_DQUO   &kp SE_RPRN   &kp SE_RCBR   &kp SE_RBRC   &kp SE_EURO
+     &dk SE_CIRC   &dk SE_TILD  &kp SE_RABK   &kp SE_HASH   &kp SE_PERC       &kp SE_DQUO   &kp SE_RPRN   &kp SE_RCBR   &kp SE_RBRC   &kp SE_EURO
 // ╰─────────────┴─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┴─────────────╯
                                      ___           ___          ___               ___           ___           ___
 //                             ╰─────────────┴─────────────┴─────────────╯   ╰─────────────┴─────────────┴─────────────╯
