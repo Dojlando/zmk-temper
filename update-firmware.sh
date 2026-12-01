@@ -19,6 +19,6 @@ if [ ! -d ./firmware ]; then
   exit 1
 fi
 echo "Flashing firmware..."
-mv firmware/temper_left-nice_nano_v2-zmk.uf2 /Volumes/NICENANO/
+mv firmware/temper_left-nice_nano__zmk-zmk.uf2 /Volumes/NICENANO/
 rm -r firmware
 echo "Done!"

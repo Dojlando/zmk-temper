@@ -8,10 +8,10 @@ A ZMK firmware user-config for the **Temper**, a 36-key split keyboard (3x5 + 3 
 
 ## Building and flashing
 
-There is no local build setup. Firmware is built by GitHub Actions on every push (`.github/workflows/build.yml` reuses ZMK's `build-user-config.yml@main`). The build matrix is in `build.yaml` (`temper_left` and `temper_right` on `nice_nano_v2`). ZMK is pinned to `main` in `config/west.yml`, so upstream ZMK changes can break builds without any change here.
+There is no local build setup. Firmware is built by GitHub Actions on every push (`.github/workflows/build.yml` reuses ZMK's `build-user-config.yml@main`). The build matrix is in `build.yaml` (`temper_left` and `temper_right` on `nice_nano//zmk`, the Zephyr 4.1 board name). ZMK is pinned to `main` in `config/west.yml`, so upstream ZMK changes can break builds without any change here.
 
 - Check build status: `gh run list --limit=1`
-- Flash the left half: `./update-firmware.sh` — requires the latest run to be completed and the nice!nano mounted at `/Volumes/NICENANO` (bootloader mode). It downloads the artifact via `gh run download` and copies only `temper_left-nice_nano_v2-zmk.uf2`. The right half must be flashed manually from the downloaded `firmware/` dir.
+- Flash the left half: `./update-firmware.sh` — requires the latest `build.yml` run on `main` to have succeeded and the nice!nano mounted at `/Volumes/NICENANO` (bootloader mode). It downloads the artifact via `gh run download` and copies only `temper_left-nice_nano__zmk-zmk.uf2`. The right half must be flashed manually from the downloaded `firmware/` dir.
 
 A keymap change can only be validated by pushing and checking the CI result (`gh run view --log-failed` for devicetree errors).
 
